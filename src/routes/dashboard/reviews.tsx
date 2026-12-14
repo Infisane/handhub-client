@@ -4,8 +4,8 @@ import {
 	Award,
 	ChevronRight,
 	Clock,
+	Menu,
 	MessageSquare,
-	Plus,
 	Search,
 	Star,
 	X,
@@ -170,7 +170,7 @@ function ReviewsPage() {
 	const modalArtisanName = currentPending?.provider?.businessName ?? "Provider";
 
 	return (
-		<main className="flex-1 flex flex-col h-full overflow-hidden bg-[var(--dashboard-bg)]">
+		<main className="flex-1 flex flex-col h-full overflow-y-auto md:overflow-hidden bg-[var(--dashboard-bg)]">
 			{/* ── Top Bar Header & Page Title ───────────────────────────────────────── */}
 			<div className="shrink-0 bg-[var(--dashboard-bg)] px-5 sm:px-8 pt-5 sm:pt-7 pb-4 space-y-4 border-b border-[var(--dashboard-border)]">
 				<div className="flex items-center justify-between gap-3">
@@ -183,7 +183,7 @@ function ReviewsPage() {
 							className="md:hidden w-9 h-9 rounded-xl bg-[var(--dashboard-card)] border border-[var(--dashboard-border)] flex items-center justify-center text-[var(--dashboard-text)] hover:bg-[var(--dashboard-orange-light)] transition-all shrink-0 shadow-xs"
 							aria-label="Open navigation"
 						>
-							<Plus size={16} className="rotate-45" />
+							<Menu size={16} />
 						</button>
 						<div>
 							<h2 className="font-syne font-extrabold text-[22px] sm:text-[26px] tracking-[-0.6px] text-[var(--dashboard-text)] leading-none mb-1.5 flex items-center gap-2">
@@ -274,7 +274,7 @@ function ReviewsPage() {
 			</div>
 
 			{/* ── main content area scroll feed ─────────────────────────────────── */}
-			<div className="flex-1 overflow-y-auto p-5 sm:p-8 space-y-7 scrollbar-none pb-24 sm:pb-8">
+			<div className="md:flex-1 md:overflow-y-auto p-5 sm:px-8 sm:pt-8 space-y-7 scrollbar-none pb-24 md:pb-8">
 				{/* ── Pending Reviews Alert Section ──────────────────────────────────── */}
 				{!!pendingBookings?.length && (
 					<div className="space-y-3">

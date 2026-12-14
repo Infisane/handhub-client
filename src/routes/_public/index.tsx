@@ -841,7 +841,7 @@ function Home() {
 							key={label}
 							type="button"
 							onClick={handleCTAFindArtisan}
-							className="hh-service-card group flex items-center gap-3.5 text-left rounded-[16px] border p-4 cursor-pointer transition-all duration-200 bg-[var(--hh-card)] border-[var(--hh-border)] hover:border-[var(--hh-or-m)] hover:bg-[var(--hh-or-l)]/25"
+							className="hh-service-card group flex flex-col items-start sm:flex-row sm:items-center gap-3 sm:gap-3.5 text-left rounded-[16px] border p-4 cursor-pointer transition-all duration-200 bg-[var(--hh-card)] border-[var(--hh-border)] hover:border-[var(--hh-or-m)] hover:bg-[var(--hh-or-l)]/25"
 						>
 							<div
 								className="w-11 h-11 rounded-[12px] border flex items-center justify-center shrink-0 transition-colors duration-200 bg-[var(--hh-or-l)] border-[var(--hh-or-m)]"
@@ -859,7 +859,7 @@ function Home() {
 									{label}
 								</p>
 								<p
-									className="text-[11.5px] mt-0.5 truncate font-semibold"
+									className="text-[11.5px] mt-0.5 line-clamp-2 sm:line-clamp-none sm:truncate font-semibold"
 									style={{ color: "var(--hh-txt3)" }}
 								>
 									{note}
@@ -867,7 +867,7 @@ function Home() {
 							</div>
 							<ArrowRight
 								size={16}
-								className="shrink-0 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200"
+								className="hidden sm:block shrink-0 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200"
 								style={{ color: "var(--hh-or)" }}
 								aria-hidden
 							/>

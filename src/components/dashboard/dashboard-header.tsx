@@ -29,7 +29,7 @@ export function DashboardHeader() {
 	const isVerified = providerProfile?.isVerified ?? authUser?.isVerified ?? false;
 
 	return (
-		<div className="flex items-center justify-between gap-3">
+		<div className="flex items-center gap-3">
 			<button
 				type="button"
 				onClick={() => dispatch(set_dashboard_flags({ isMobileSidebarOpen: true }))}

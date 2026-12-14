@@ -935,7 +935,7 @@ function MyAreaPage() {
 					hidden: {},
 					show: { transition: { staggerChildren: 0.05 } },
 				}}
-				className="flex flex-col h-full overflow-hidden bg-[var(--dashboard-bg)]"
+				className="flex flex-col h-full overflow-y-auto md:overflow-hidden bg-[var(--dashboard-bg)]"
 			>
 				<div className="px-5 sm:px-6 md:px-8 pt-5 sm:pt-6 md:pt-8 pb-5 shrink-0 space-y-6">
 					<motion.div
@@ -1031,7 +1031,7 @@ function MyAreaPage() {
 					</motion.div>
 				</div>
 
-				<div className="flex-1 overflow-y-auto px-5 sm:px-6 md:px-8 pb-8 pt-5">
+				<div className="md:flex-1 md:overflow-y-auto px-5 sm:px-6 md:px-8 pb-24 md:pb-8 pt-5">
 					{zonesLoading ? (
 						<div className="flex items-center justify-center py-24">
 							<div className="w-6 h-6 border-2 border-[var(--dashboard-orange)] border-t-transparent rounded-full animate-spin" />
@@ -1039,8 +1039,7 @@ function MyAreaPage() {
 					) : (
 						<motion.div
 							variants={fadeUp}
-							className="grid gap-5 grid-cols-1 lg:grid-cols-3"
-							style={{ gridTemplateColumns: "1fr 310px 290px" }}
+							className="grid gap-5 grid-cols-1 lg:grid-cols-2 xl:grid-cols-[1fr_310px_290px]"
 						>
 							<div className="space-y-4">
 								<div className="rounded-2xl border border-[var(--dashboard-border)] bg-[var(--dashboard-card)] overflow-hidden shadow-xs">

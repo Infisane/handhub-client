@@ -35,7 +35,7 @@ export function HHButton({
 		<button
 			type="button"
 			className={cn(
-				"hh-btn inline-flex items-center justify-center gap-1.5 font-medium",
+				"hh-btn inline-flex items-center justify-center gap-1.5 font-medium whitespace-nowrap",
 				PADDING[size],
 				pill ? "rounded-full" : RADIUS[size],
 				`hh-btn-${variant}`,
