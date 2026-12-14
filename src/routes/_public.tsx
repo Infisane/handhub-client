@@ -33,8 +33,8 @@ function Layout() {
 				className="px-[5%] pt-12 pb-8 border-t"
 				style={{ borderColor: "var(--hh-border)" }}
 			>
-				<div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
-					<div className="lg:col-span-1">
+				<div className="grid grid-cols-3 sm:grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 sm:gap-10 mb-10">
+					<div className="col-span-3 sm:col-span-1">
 						<div className="mb-3">
 							<HHLogo theme="light" height={28} />
 						</div>

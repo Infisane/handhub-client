@@ -61,11 +61,13 @@ function DashboardPage() {
 	const { data: unread } = useGetUnreadCountQuery();
 
 	return (
-		<main className="flex-1 p-4 sm:p-5 md:p-6 pb-24 md:pb-6 flex flex-col gap-4 md:gap-5 overflow-y-auto h-full max-h-screen bg-[var(--dashboard-bg)]">
+		<main className="flex-1 p-4 sm:px-5 sm:pt-5 md:p-6 pb-24 md:pb-6 flex flex-col gap-4 md:gap-5 overflow-y-auto h-full max-h-screen bg-[var(--dashboard-bg)]">
 			<DashboardHeader />
 
 			{/* Statistics widgets grid */}
-			<section className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+			<section
+				className={`grid grid-cols-2 gap-3 sm:gap-3.5 ${hasActiveChat ? "xl:grid-cols-3" : "lg:grid-cols-3"}`}
+			>
 				{/* Active Jobs (Signal Blue gradient) */}
 				<div className="bg-gradient-to-br from-(--dashboard-blue) to-[#1D4ED8] border border-[#1D4ED8]/20 rounded-xl p-4 shadow-md shadow-blue-500/10 text-white relative overflow-hidden group hover:shadow-lg transition-all duration-350">
 					<div className="absolute -right-6 -top-6 w-20 h-20 bg-white/10 rounded-full blur-xl group-hover:scale-110 transition-transform duration-500" />
@@ -114,8 +116,10 @@ function DashboardPage() {
 					</div>
 				</div>
 
-				{/* Total Spent */}
-				<div className="bg-[var(--dashboard-card)] border border-[var(--dashboard-border)] rounded-xl p-4 shadow-xs hover:shadow-sm transition-all duration-300 text-[var(--dashboard-text)] relative overflow-hidden group">
+				{/* Total Spent — full row on phones; the amount is the widest value */}
+				<div
+					className={`col-span-2 ${hasActiveChat ? "xl:col-span-1" : "lg:col-span-1"} bg-[var(--dashboard-card)] border border-[var(--dashboard-border)] rounded-xl p-4 shadow-xs hover:shadow-sm transition-all duration-300 text-[var(--dashboard-text)] relative overflow-hidden group`}
+				>
 					<div className="absolute -right-6 -top-6 w-20 h-20 bg-neutral-100 rounded-full blur-xl group-hover:scale-110 transition-transform duration-500" />
 					<div className="absolute right-3.5 bottom-3.5 text-neutral-200/40">
 						<CreditCard size={36} className="stroke-[1.5]" />
