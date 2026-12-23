@@ -80,7 +80,7 @@ function SettingsPage() {
 	const [activeTab, setActiveTab] = useState<SettingsTab>("profile");
 
 	return (
-		<main className="flex-1 flex flex-col h-full overflow-hidden bg-[var(--dashboard-bg)]">
+		<main className="flex-1 flex flex-col h-full overflow-y-auto md:overflow-hidden bg-[var(--dashboard-bg)]">
 			{/* Header */}
 			<div className="shrink-0 bg-[var(--dashboard-bg)] px-5 sm:px-8 pt-5 sm:pt-7 pb-4 border-b border-[var(--dashboard-border)]">
 				<div className="flex items-center gap-3">
@@ -105,7 +105,7 @@ function SettingsPage() {
 				</div>
 			</div>
 
-			<div className="flex-1 flex overflow-hidden">
+			<div className="md:flex-1 flex md:overflow-hidden">
 				{/* Sidebar nav */}
 				<div className="hidden lg:flex flex-col w-72 bg-[var(--dashboard-card)] border-r border-[var(--dashboard-border)] p-4 space-y-1.5 shrink-0">
 					<span className="text-[9px] text-[var(--dashboard-muted)] font-bold uppercase tracking-wider px-3 mb-2 block">
@@ -156,7 +156,7 @@ function SettingsPage() {
 				</div>
 
 				{/* Content */}
-				<div className="flex-1 overflow-y-auto p-5 sm:p-8 scrollbar-none pb-24 sm:pb-8">
+				<div className="flex-1 min-w-0 md:overflow-y-auto p-5 sm:px-8 sm:pt-8 scrollbar-none pb-24 md:pb-8">
 					<div className="lg:hidden flex gap-1.5 overflow-x-auto scrollbar-none pb-2 border-b border-[var(--dashboard-border)]/40 mb-6 shrink-0">
 						{tabs.map((tab) => {
 							const isSelected = activeTab === tab.id;

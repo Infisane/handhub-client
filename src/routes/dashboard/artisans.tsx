@@ -170,7 +170,7 @@ function FindPage() {
 	);
 
 	return (
-		<main className="flex-1 flex flex-col h-full overflow-hidden bg-[var(--dashboard-bg)]">
+		<main className="flex-1 flex flex-col h-full overflow-y-auto md:overflow-hidden bg-[var(--dashboard-bg)]">
 			{/* ── Top Bar ─────────────────────────────────────────────── */}
 			<div className="shrink-0 bg-[var(--dashboard-bg)] px-5 sm:px-8 pt-5 sm:pt-7 pb-3 space-y-4 border-b border-[var(--dashboard-border)]">
 				<div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -449,7 +449,7 @@ function FindPage() {
 			</div>
 
 			{/* ── Grid ───────────────────────────────────────────────── */}
-			<div className="flex-1 overflow-y-auto px-5 sm:px-8 py-5 pb-24 md:pb-8 scrollbar-none">
+			<div className="md:flex-1 md:overflow-y-auto px-5 sm:px-8 py-5 pb-24 md:pb-8 scrollbar-none">
 				{/* Loading skeleton */}
 				{isLoading && (
 					<div className={gridClass}>

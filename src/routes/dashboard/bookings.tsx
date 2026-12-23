@@ -202,7 +202,7 @@ function BookingsPage() {
 	};
 
 	return (
-		<main className="flex-1 flex flex-col h-full overflow-hidden bg-[var(--dashboard-bg)]">
+		<main className="flex-1 flex flex-col h-full overflow-y-auto md:overflow-hidden bg-[var(--dashboard-bg)]">
 			{/* Header + stats */}
 			<div className="shrink-0 bg-[var(--dashboard-bg)] px-5 sm:px-8 pt-5 sm:pt-7 pb-4 space-y-4 border-b border-[var(--dashboard-border)]">
 				<div>
@@ -214,7 +214,7 @@ function BookingsPage() {
 					</p>
 				</div>
 
-				<div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+				<div className="grid grid-cols-2 md:grid-cols-3 gap-3 [&>*:last-child]:col-span-2 md:[&>*:last-child]:col-span-1">
 					<StatTile
 						icon={<Clock size={16} className="animate-pulse" />}
 						value={`${counts.active} Active`}
@@ -237,7 +237,7 @@ function BookingsPage() {
 			</div>
 
 			{/* Tabs */}
-			<div className="shrink-0 px-5 sm:px-8 py-3.5 flex items-center gap-1.5 overflow-x-auto scrollbar-none bg-[var(--dashboard-bg)] border-b border-[var(--dashboard-border)]/50">
+			<div className="shrink-0 sticky top-0 z-10 md:static px-5 sm:px-8 py-3.5 flex items-center gap-1.5 overflow-x-auto scrollbar-none bg-[var(--dashboard-bg)] border-b border-[var(--dashboard-border)]/50">
 				{(["all", "active", "completed", "cancelled"] as const).map((tab) => (
 					<button
 						key={tab}
@@ -268,7 +268,7 @@ function BookingsPage() {
 			</div>
 
 			{/* List */}
-			<div className="flex-1 overflow-y-auto px-5 sm:px-8 py-5 pb-24 md:pb-8 scrollbar-none">
+			<div className="md:flex-1 md:overflow-y-auto px-5 sm:px-8 py-5 pb-24 md:pb-8 scrollbar-none">
 				{filtered.length === 0 ? (
 					<div className="flex flex-col items-center justify-center py-20 gap-4 text-center bg-[var(--dashboard-card)] border border-[var(--dashboard-border)] rounded-2xl p-8">
 						<div className="w-14 h-14 rounded-2xl bg-[var(--dashboard-bg)]/80 border border-[var(--dashboard-border)] flex items-center justify-center shadow-xs">

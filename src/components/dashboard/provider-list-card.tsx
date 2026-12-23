@@ -22,7 +22,10 @@ export interface ProviderListCardProps {
 
 type AvailBadge = "now" | "scheduled";
 
-const availabilityConfig: Record<AvailBadge, { label: string; classes: string; dot: string }> = {
+const availabilityConfig: Record<
+	AvailBadge,
+	{ label: string; classes: string; dot: string }
+> = {
 	now: {
 		label: "Available now",
 		classes:
@@ -92,9 +95,10 @@ export function ProviderListCard({
 	const minCharge = Number(provider.minCharge ?? 0);
 	const hourlyRate = Number(provider.hourlyRate ?? 0);
 	const effectiveRate = minCharge > 0 ? minCharge : hourlyRate;
-	const rateLabel = minCharge > 0
-		? `₦${minCharge.toLocaleString()}`
-		: `₦${hourlyRate.toLocaleString()}/hr`;
+	const rateLabel =
+		minCharge > 0
+			? `₦${minCharge.toLocaleString()}`
+			: `₦${hourlyRate.toLocaleString()}/hr`;
 	const availKey: AvailBadge =
 		Object.keys(provider.availability).length > 0 ? "scheduled" : "now";
 	const avail = availabilityConfig[availKey];
@@ -108,16 +112,6 @@ export function ProviderListCard({
 			onClick={onViewProfile}
 			className="bg-[var(--dashboard-card)] border border-[var(--dashboard-border)] rounded-2xl overflow-hidden shadow-xs hover:shadow-md hover:border-[var(--dashboard-orange-mid)]/60 transition-all duration-300 cursor-pointer flex flex-col justify-between group h-full relative"
 		>
-			{/* Availability badge */}
-			<div className="absolute top-4 right-4 z-10">
-				<span
-					className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full border bg-white/95 dark:bg-neutral-900/95 backdrop-blur-xs shadow-xs ${avail.classes}`}
-				>
-					<span className={`w-1.5 h-1.5 rounded-full ${avail.dot}`} />
-					{avail.label}
-				</span>
-			</div>
-
 			{/* Premium accent line */}
 			{provider.isPremium && (
 				<div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 to-amber-500" />
@@ -140,20 +134,27 @@ export function ProviderListCard({
 
 					{/* Name + trade */}
 					<div className="min-w-0 flex-1">
-						<div className="flex items-center gap-1 flex-wrap pr-16">
-							<span className="font-syne font-extrabold text-[14px] text-[var(--dashboard-text)] truncate leading-snug group-hover:text-[var(--dashboard-orange)] transition-colors">
+						<div className="flex items-center gap-1 flex-wrap">
+							<span className="font-syne font-extrabold text-[14px] text-[var(--dashboard-text)] line-clamp-2 break-words leading-snug group-hover:text-[var(--dashboard-orange)] transition-colors">
 								{name}
 							</span>
 						</div>
 						<div className="text-[11.5px] text-[var(--dashboard-muted)] font-bold truncate mt-0.5">
 							{trade}
 						</div>
+						{/* Availability badge — in flow so it never squeezes the name on narrow cards */}
+						<span
+							className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 mt-1.5 rounded-full border shadow-xs ${avail.classes}`}
+						>
+							<span className={`w-1.5 h-1.5 rounded-full ${avail.dot}`} />
+							{avail.label}
+						</span>
 					</div>
 				</div>
 
 				{/* Rating + location */}
 				<div className="bg-[var(--dashboard-bg)]/60 rounded-xl p-3 flex flex-col gap-2 border border-[var(--dashboard-border)]/40">
-					<div className="flex items-center justify-between text-[11.5px] gap-2 flex-wrap sm:flex-nowrap">
+					<div className="flex items-center justify-between text-[11.5px] gap-2 flex-wrap">
 						<div className="flex items-center gap-1.5 shrink-0">
 							{rating > 0 ? (
 								<>
@@ -166,7 +167,9 @@ export function ProviderListCard({
 									</span>
 								</>
 							) : (
-								<span className="text-[var(--dashboard-muted)]">No reviews yet</span>
+								<span className="text-[var(--dashboard-muted)]">
+									No reviews yet
+								</span>
 							)}
 						</div>
 						{effectiveRate > 0 && (
@@ -232,7 +235,7 @@ export function ProviderListCard({
 						</>
 					) : effectiveRate > 0 ? (
 						<>
-							<Zap size={11} className="stroke-[2.5]" /> Hire 
+							<Zap size={11} className="stroke-[2.5]" /> Hire
 						</>
 					) : (
 						<>

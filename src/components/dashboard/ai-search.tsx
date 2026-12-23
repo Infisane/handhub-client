@@ -100,7 +100,7 @@ export function AiSearch() {
 				<input
 					ref={searchInputRef}
 					type="text"
-					className="flex-1 border-none outline-none font-dm text-[13.5px] text-[var(--dashboard-text)] bg-transparent placeholder-[var(--dashboard-muted)]"
+					className="flex-1 min-w-0 border-none outline-none font-dm text-[13.5px] text-[var(--dashboard-text)] bg-transparent placeholder-[var(--dashboard-muted)]"
 					placeholder='Try "Emergency plumber in Ikeja right now…"'
 					value={searchValue}
 					onChange={(e) => setSearchValue(e.target.value)}
@@ -116,7 +116,7 @@ export function AiSearch() {
 				>
 					<ArrowRight size={13} strokeWidth={2.5} />
 				</button>
-				<div className="flex items-center gap-1 bg-[var(--dashboard-purple-light)] border border-[var(--dashboard-purple-mid)] rounded-full px-2.5 py-0.5 text-[10px] text-[var(--dashboard-purple)] font-bold shrink-0 select-none animate-pulse">
+				<div className="hidden sm:flex items-center gap-1 bg-[var(--dashboard-purple-light)] border border-[var(--dashboard-purple-mid)] rounded-full px-2.5 py-0.5 text-[10px] text-[var(--dashboard-purple)] font-bold shrink-0 select-none animate-pulse">
 					<Zap size={9} className="stroke-[3]" /> AI Search
 				</div>
 			</div>

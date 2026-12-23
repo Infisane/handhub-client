@@ -80,7 +80,12 @@ function DashboardLayout() {
 	useMeQuery();
 	const { retry: retryLocation } = useUserLocation();
 	useChatSocket();
-	const { pathname } = useLocation();
+	const { pathname, search } = useLocation();
+	// An open conversation has its own back button and composer; on phones the
+	// tab bar would only steal message space.
+	const { thread, provider } = search as { thread?: string; provider?: string };
+	const inConversation =
+		pathname === DASHBOARD_PATHS.messages && !!(thread || provider);
 	const navigate = Route.useNavigate();
 	const dispatch = useAppDispatch();
 	const hasActiveChat = useAppSelector((s) => s.dashboardStore.hasActiveChat);
@@ -529,7 +534,9 @@ function DashboardLayout() {
 			<LocationAlert onRetry={retryLocation} />
 
 			{/* ── Mobile Bottom Tab Bar ──────────────────────────────────────── */}
-			<nav className="fixed bottom-0 left-0 right-0 z-30 md:hidden bg-[var(--dashboard-shell)] border-t border-white/10 flex items-center px-2 py-1 safe-area-bottom">
+			<nav
+				className={`fixed bottom-0 left-0 right-0 z-30 md:hidden ${inConversation ? "hidden" : "flex"} bg-[var(--dashboard-shell)] border-t border-white/10 items-center px-2 py-1 safe-area-bottom`}
+			>
 				{[
 					{
 						name: "Home",

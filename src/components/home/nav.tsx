@@ -26,12 +26,22 @@ export function Nav({ showLinks = true, rightElement }: NavProps) {
 				onClick={() => navigate({ to: "/" })}
 				aria-label="HandHub home"
 			>
-				<HHLogo theme="light" height={28} />
+				<HHLogo
+					theme="light"
+					height={28}
+					className="hidden min-[360px]:block"
+				/>
+				<HHLogo
+					theme="light"
+					variant="mark"
+					height={30}
+					className="min-[360px]:hidden"
+				/>
 			</button>
 
 			{showLinks && (
 				<nav
-					className="hidden md:flex gap-7 ml-12"
+					className="hidden lg:flex gap-7 ml-12"
 					aria-label="Main navigation"
 				>
 					{NAV_LINKS.map((link) => (
@@ -45,7 +55,7 @@ export function Nav({ showLinks = true, rightElement }: NavProps) {
 				</nav>
 			)}
 
-			<div className="ml-auto flex items-center gap-3">
+			<div className="ml-auto flex items-center gap-2 sm:gap-3">
 				{rightElement ? (
 					rightElement
 				) : (
@@ -54,6 +64,7 @@ export function Nav({ showLinks = true, rightElement }: NavProps) {
 							variant="ghost"
 							size="sm"
 							pill
+							className="px-3 sm:px-4"
 							onClick={() => navigate({ to: "/signin" })}
 						>
 							Sign in
@@ -61,9 +72,11 @@ export function Nav({ showLinks = true, rightElement }: NavProps) {
 						<HHButton
 							size="sm"
 							pill
+							className="px-3 sm:px-4"
 							onClick={() => navigate({ to: "/signup" })}
 						>
-							Get started free
+							<span className="sm:hidden">Sign up</span>
+							<span className="hidden sm:inline">Get started free</span>
 						</HHButton>
 					</>
 				)}
