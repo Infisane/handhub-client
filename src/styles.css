@@ -218,6 +218,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* iOS Safari zooms into any focused field under 16px and stays zoomed, so the
+   page looks like it overflows. Targets iOS/WebKit only; desktop sizes unchanged. */
+@supports (-webkit-touch-callout: none) {
+  input, select, textarea { font-size: 16px !important; }
+}
+
 body::before {
   content: '';
   position: fixed;
